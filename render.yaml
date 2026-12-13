@@ -1,0 +1,19 @@
+# Optional: Render Blueprint. You can also create the service by hand in the dashboard.
+services:
+  - type: web
+    name: tunnelit-relay
+    runtime: node
+    rootDir: relay
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    plan: free
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: DEFAULT_DEVICE
+        value: device1
+      - key: DEVICES
+        sync: false        # set in dashboard: {"device1":"<your-token>"}
+      - key: VISITOR_AUTH
+        sync: false        # optional, format user:password
